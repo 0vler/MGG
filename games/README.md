@@ -12,13 +12,14 @@ colors are handled by `play.js`. A game never touches the network, and its file 
 | Part | What it does |
 | --- | --- |
 | `name` | Shown at the top |
-| `seats` | Optional labels for the two sides, such as `['White', 'Black']` |
+| `seats` | Optional labels for the two sides, such as `['White', 'Black']`, or `state => [a, b]` for a live score |
 | `draw` | `true` if players can agree to a draw |
 | `start(random)` | Returns the starting state: plain data (objects, arrays, numbers, text) |
-| `turn(state)` | Whose turn it is: 0 or 1 |
+| `turn(state)` | Whose turn it is: 0 or 1. The same side may go again |
 | `play(state, move, seat, random)` | Returns the **new** state, or `null` if the move isn't allowed. Never change `state` itself |
 | `over(state)` | `null` while playing, else `{win: 0, 1 or null, how: 'Checkmate'}` |
-| `hint(state)` | Optional short text shown before the turn, like `Check` |
+| `hint(state, yours)` | Optional short text shown before the turn, like `Check` |
+| `status(state, seat, friend)` | Optional text that replaces the whole turn line, or `''` to keep it |
 | `view(box, {seat, play})` | Draws into `box` (always square). Call `play(move)` when the player moves. Returns `{show(state, {yours, animate}), close()}`; `close` is optional |
 
 Rules to keep:
@@ -28,6 +29,8 @@ Rules to keep:
   Both browsers know the whole state, so games with hidden cards rely on trusting your friend.
 - Move things with `transform`, timed by `var(--d)` and `var(--e)`. Use `--bg --sf --ink --mu --ac --on --r`
   for color and shape, so every look fits.
+- The two players' colors are `var(--p0)` and `var(--p1)`. They always differ, but can be close, so give each side its own mark too.
+- `kit.js` has shared pieces: discs with marks, aim-then-release input, arrow keys and base styles.
 - This format is for games with turns. Real-time games (paddle ball, racing) will need a small addition to `play.js`.
 
 ## A complete example: `games/tic-tac-toe.js`

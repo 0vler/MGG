@@ -2,8 +2,8 @@
  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));--w:min(100%,calc(100dvh - 264px),720px)}
 #play[open]{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:10px}
 #play::backdrop{background:var(--bg);opacity:1}
-#play header{width:var(--w);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
-#play header button{justify-self:start}#play header h2{font-size:20px}#play header span{justify-self:end;font-size:14px;white-space:nowrap}
+#play header{width:var(--w);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+#play header button{justify-self:start}#play header h2{font-size:clamp(16px,4.3vw,20px);text-align:center;text-wrap:balance}#play header span{justify-self:end;font-size:14px;white-space:nowrap}
 #play .game{width:var(--w);aspect-ratio:1}
 #play .seat{width:var(--w);display:flex;align-items:center;gap:10px;padding:5px;border-radius:min(var(--r),14px);transition:background-color .25s,opacity .25s;opacity:.7}
 #play .seat.on{background:var(--sf);opacity:1}

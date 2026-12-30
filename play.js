@@ -88,6 +88,13 @@ room.addEventListener('change', () => match && draw());
 const rematch = () => open(fresh(match.game, my === 1), true);
 const ask = k => { asked = k; room.send({ t: 'offer', id: match.id, k }); draw() };
 
+// Each side's color, the same on both screens. If both players picked the same one, the second side gets another.
+function hues() {
+  const a = [0, 1].map(i => i === mine() ? play.me().col : room.others[0]?.col || '#e8e4da');
+  if (a[0] === a[1]) a[1] = a[0] === '#e8e4da' ? '#56b8ff' : '#e8e4da';
+  return a;
+}
+
 /* ---------- the screen around every game ---------- */
 function shell() {
   if (!ui) {
@@ -107,14 +114,15 @@ function shell() {
 }
 function person(at, who, seat, on) {
   const f = el('span', 'face', [...(who.initial || who.name || '?')][0].toUpperCase()); f.style.background = who.col; f.style.color = '#14151a'; f.ariaHidden = 'true';
-  at.replaceChildren(f, el('b', '', who.name), el('span', 'mu', G.seats?.[seat] || '')); at.classList.toggle('on', on);
+  at.replaceChildren(f, el('b', '', who.name), el('span', 'mu', (typeof G.seats === 'function' ? G.seats(state) : G.seats)?.[seat] || '')); at.classList.toggle('on', on);
 }
 function draw() {
   if (!match || !ui) return;
   const me = mine(), t = end || gone ? -1 : G.turn(state), away = room.status !== 'together';
   ui.name.textContent = G.name; ui.code.textContent = 'Room ' + room.code;
-  person(ui.them, { name: friend(), col: room.others[0]?.col || '#e8e4da' }, 1 - me, t === 1 - me);
-  person(ui.me, { name: 'You', initial: play.me().name, col: play.me().col }, me, t === me);
+  const col = hues(); col.forEach((c, i) => ui.d.style.setProperty('--p' + i, c));
+  person(ui.them, { name: friend(), col: col[1 - me] }, 1 - me, t === 1 - me);
+  person(ui.me, { name: 'You', initial: play.me().name, col: col[me] }, me, t === me);
   let text, b = [];
   const act = (label, fn, main) => b.push([label, fn, main]);
   const send = k => () => { room.send({ t: k, id: match.id }); offer = ''; draw() };
@@ -130,7 +138,8 @@ function draw() {
     else act('Rematch', () => ask('rematch'), 1);
     act('Back to games', () => shut(true));
   } else {
-    text = t === me ? 'Your turn' : `${friend()}'s turn`; const h = G.hint?.(state); if (h) text = `${h}. ${text}`;
+    text = t === me ? 'Your turn' : `${friend()}'s turn`; const h = G.hint?.(state, t === me); if (h) text = `${h}. ${text}`;
+    text = G.status?.(state, me, friend()) || text;
     if (away) text = `${friend()} is disconnected. The game continues when they're back.`;
     else if (offer === 'draw') { text = `${friend()} offers a draw.`; act('Accept draw', () => { if (offer === 'draw') add({ $: 'draw' }, true) }, 1); act('Decline', send('decline')) }
     else {

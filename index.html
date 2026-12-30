@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Middle Ground Games</title>
+<meta name="description" content="Two-player games in your browser. Share a 4-digit code, join a friend, pick a game.">
+<meta property="og:title" content="Middle Ground Games">
+<meta property="og:description" content="Share a 4-digit code, join a friend, pick a game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7d6b'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%2317181a'/%3E%3Ccircle cx='22' cy='16' r='4' fill='none' stroke='%2317181a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="art.js"><link rel="modulepreload" href="games.js"><link rel="modulepreload" href="room.js"><link rel="modulepreload" href="play.js">
+</head><body>
+<main id="hub">
+ <header id="top"><h1 aria-label="Middle Ground Games">M·G·G</h1><button id="style" class="soft" aria-expanded="false" aria-controls="dock">Style</button></header>
+ <div id="room"><div>
+  <button id="rb" aria-label="Room details"><small id="rl">Room code</small><b id="mine"></b></button>
+  <ul id="who" aria-label="In this room"></ul></div></div>
+ <p id="say" role="status"></p>
+ <div id="bar"><input id="q" type="search" placeholder="Search" aria-label="Search games"><button class="fill" id="pick">Pick for us</button></div>
+ <div id="pl" class="chips" role="group" aria-label="Number of players"><button data-p="2">2 players</button><button data-p="4">Up to 4</button><button data-p="5">5 or more</button></div>
+ <div id="view"></div>
+ <p id="note" hidden>This is a preview, so rooms can't connect here. <button id="fake">Show a sample friend</button></p>
+</main>
+<aside id="dock" aria-label="Style" hidden><div id="tabs"></div><div id="opts"></div>
+ <div id="foot"><button id="mix">Shuffle</button><button id="reset">Reset</button><button id="done">Done</button></div></aside>
+
+<dialog id="dlg" aria-labelledby="gn"><div class="scrim"></div><div class="in"><span class="th"><canvas id="bigc"></canvas></span><h2 id="gn"></h2><p id="gi" class="mu"></p><div class="acts"><button class="fill" id="go"></button><button class="soft" data-close>Back to games</button></div></div></dialog>
+
+<dialog id="rd" aria-labelledby="rh"><div class="scrim"></div><div class="in"><h2 id="rh">Your room</h2><p id="huge"></p><p class="mu">Give a friend this code, or send them the link.</p>
+ <div class="acts"><button class="fill" id="inv">Copy invite link</button></div>
+ <form id="jf"><label for="code">Have a friend's code?</label><div><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button class="soft">Join</button></div><p id="jm" role="status"></p></form>
+ <button class="soft" id="leave" hidden>Leave this room</button>
+ <button class="soft" data-close>Back to games</button></div></dialog>
+
+<dialog id="me" aria-labelledby="mh"><div class="scrim"></div><form class="in" id="mf"><span id="face"></span><h2 id="mh">You</h2>
+ <label for="name">Name</label><input id="name" maxlength="14" autocomplete="nickname" placeholder="Your name">
+ <span id="cl">Color</span><div id="cols" role="group" aria-labelledby="cl"></div>
+ <p class="mu">No account. This stays in your browser.</p><button class="fill">Done</button></form></dialog>
+<script type="module" src="app.js"></script></body></html>
